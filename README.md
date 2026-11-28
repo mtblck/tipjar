@@ -1,4 +1,9 @@
-# tipjar
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mtblck/tipjar/main/brand/logo-horizontal-dark.svg">
+    <img src="https://raw.githubusercontent.com/mtblck/tipjar/main/brand/logo-horizontal.svg" alt="tipjar" height="56">
+  </picture>
+</h1>
 
 A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any link, or a "Star on GitHub" button with a live count. It sits in a corner of the page, folds to just its icon on a phone, and can tuck itself away when your footer, with its own support link, scrolls into view.
 
@@ -240,3 +245,5 @@ Not covered, and free to change in a minor or patch release with a CHANGELOG not
 ## Licence
 
 MIT. The icons are tipjar's own drawings and ship under the same licence. Brand logos are left out on purpose; pass them with `icon: { svg }` if their owners allow it.
+
+The tipjar name and logos, and everything in `brand/`, are not covered by the MIT licence; see [brand/LICENSE](brand/LICENSE) and [brand/TRADEMARKS.md](brand/TRADEMARKS.md).
