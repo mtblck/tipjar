@@ -1,0 +1,124 @@
+{
+  "name": "tipjar",
+  "shortName": "tipjar",
+  "tagline": "A tip jar for the corner of your site.",
+  "about": "tipjar is a small, dependency-free tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any link. It waits in the corner of a page, folds to its icon on a phone, and steps aside when the footer comes into view.\n\nThe mark is the jar from tipjar's own icon set with a coin about to drop in, and the wordmark carries the same coin as the dot of its j. The colours come from the café on its demo page.",
+  "construction": "On a 256 grid: a lid pill 120 by 32, a body 168 by 120 with corner radius 40 and a highlight pill cut from it, and a coin of radius 30 on the centre line, each 12 apart.",
+  "website": "mattblack.space/tools/tipjar",
+  "contact": {
+    "name": "Your Name",
+    "role": "Role",
+    "email": "you@mattblack.space"
+  },
+  "colors": [
+    {
+      "name": "Café Green",
+      "hex": "#1f5c45",
+      "role": "primary",
+      "usage": "The mark, the wordmark, headings and the brand field."
+    },
+    {
+      "name": "Coin Gold",
+      "hex": "#e0a526",
+      "role": "accent",
+      "usage": "The coin's face, once per layout; never text on cream, always inside a green or cream rim."
+    },
+    {
+      "name": "Cream",
+      "hex": "#f4f1ea",
+      "role": "paper",
+      "usage": "Light pages and the mark on green or dark grounds."
+    },
+    {
+      "name": "Espresso",
+      "hex": "#1b2a22",
+      "role": "dark",
+      "usage": "Dark pages and body text on cream."
+    },
+    {
+      "name": "Mint",
+      "hex": "#e6efe8",
+      "role": "support",
+      "usage": "Quiet panels and the shopfront wall."
+    }
+  ],
+  "type": {
+    "display": {
+      "family": "Fredoka",
+      "weight": 600
+    },
+    "text": {
+      "family": "Figtree",
+      "weight": 400
+    }
+  },
+  "logos": {
+    "mark": {
+      "file": "mark.svg",
+      "dark": "mark-dark.svg",
+      "minWidth": 20,
+      "black": "mark-black.svg"
+    },
+    "horizontal": {
+      "file": "logo-horizontal.svg",
+      "dark": "logo-horizontal-dark.svg",
+      "minWidth": 96,
+      "black": "logo-horizontal-black.svg"
+    },
+    "stacked": {
+      "file": "logo-stacked.svg",
+      "dark": "logo-stacked-dark.svg",
+      "minWidth": 72,
+      "black": "logo-stacked-black.svg"
+    },
+    "wordmark": {
+      "file": "wordmark.svg",
+      "dark": "wordmark-dark.svg",
+      "minWidth": 64,
+      "black": "wordmark-black.svg"
+    }
+  },
+  "icon": {
+    "file": "mark-dark.svg",
+    "background": "#1f5c45",
+    "favicon": "favicon.svg"
+  },
+  "clearSpace": 0.25,
+  "templates": {
+    "background": "#1f5c45"
+  },
+  "portfolio": {
+    "cover": "portfolio/cover.svg",
+    "mobile": "portfolio/cover-mobile.svg",
+    "alt": "A gold coin drops toward a glass jar of coins on a green café counter, between a steaming cup and a small potted sprig, against a pale mint wall."
+  },
+  "direction": {
+    "words": [
+      "warm",
+      "tidy",
+      "playful"
+    ],
+    "pairs": {
+      "tone": "playful",
+      "era": "between",
+      "volume": "between",
+      "finish": "between"
+    },
+    "references": {
+      "like": [],
+      "avoid": [
+        "Ko-fi",
+        "Buy Me a Coffee"
+      ]
+    },
+    "lives": "web",
+    "weirdness": 2
+  },
+  "legal": {
+    "owner": "Matt Black",
+    "contact": "https://github.com/mtblck/tipjar/issues",
+    "codeLicense": "MIT"
+  },
+  "exports": "all",
+  "out": "dist"
+}

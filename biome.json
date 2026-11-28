@@ -5,6 +5,7 @@
       "**",
       "!dist",
       "!api-docs",
+      "!brand",
       "!tools/api-docs/node_modules",
       "!coverage",
       "!.github",
