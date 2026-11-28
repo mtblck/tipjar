@@ -54,7 +54,9 @@ function cup(cx, s) {
   const bowl = `M${cx - k(60)} ${y - k(96)}h${k(120)}v${k(40)}a${k(56)} ${k(56)} 0 0 1 ${-k(56)} ${k(56)}h${-k(8)}a${k(56)} ${k(56)} 0 0 1 ${-k(56)} ${-k(56)}z`
   const handle = `M${cx + k(56)} ${y - k(84)}h${k(14)}a${k(28)} ${k(28)} 0 0 1 0 ${k(56)}h${-k(22)}v${-k(16)}h${k(22)}a${k(12)} ${k(12)} 0 0 0 0 ${-k(24)}h${-k(14)}z`
   const wisp = (dx, h) => `<path d="M${cx + k(dx)} ${y - k(112)}c${-k(14)} ${-k(12)} ${k(14)} ${-k(24)} 0 ${-k(h)}" fill="none" stroke="#a9bdb1" stroke-width="${LINE}" stroke-linecap="round"/>`
-  return `<path d="${saucer}" fill="${P.ink}"/><path d="${bowl}${handle}" fill="${P.cream}" stroke="${P.ink}" stroke-width="${LINE}" stroke-linejoin="round"/>` + wisp(-20, 44) + wisp(20, 56)
+  // The handle first, then the bowl over it, so the handle's inner end is hidden behind the cup.
+  const outlined = (d) => `<path d="${d}" fill="${P.cream}" stroke="${P.ink}" stroke-width="${LINE}" stroke-linejoin="round"/>`
+  return `<path d="${saucer}" fill="${P.ink}"/>` + outlined(handle) + outlined(bowl) + wisp(-20, 44) + wisp(20, 56)
 }
 
 /** A clay pot with a three-leaf sprig. */
