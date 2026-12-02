@@ -254,10 +254,10 @@ In forced-colours mode (Windows High Contrast), where fills and shadows are remo
 
 From 1.0, tipjar follows [semver](https://semver.org): anything that could break a working button needs a major version. That covers:
 
-- **Exports:** `tipjar`, `mount`, `tuck`, `nudge`, `githubStars`, `icon`, `ICON_NAMES`, `ICON_STYLES`, and the exported types.
+- **Exports:** `tipjar`, `mount`, `tuck`, `nudge`, `githubStars`, `supportPrompt`, `icon`, `ICON_NAMES`, `ICON_STYLES`, and the exported types.
 - **Options:** their names, accepted values and defaults, including the fixed 600px `compact: 'auto'` breakpoint.
-- **Markup:** the `.tipjar`, `.tipjar-icon`, `.tipjar-label`, `.tipjar-count`, `.tipjar-sr`, `.tipjar-menu`, `.tipjar-list` and `.tipjar-item` classes, and the `data-position`, `data-compact`, `data-hover`, `data-enter`, `data-animate`, `data-nudge` and `data-tucked` attributes, so your CSS can rely on them.
-- **Custom properties:** every `--tipjar-*` name in [Theme it](#theme-it).
+- **Markup:** the `.tipjar`, `.tipjar-icon`, `.tipjar-label`, `.tipjar-count`, `.tipjar-sr`, `.tipjar-menu`, `.tipjar-list`, `.tipjar-item`, `.tipjar-prompt`, `.tipjar-prompt-title`, `.tipjar-prompt-message`, `.tipjar-prompt-links` and `.tipjar-prompt-close` classes, and the `data-position`, `data-display`, `data-compact`, `data-hover`, `data-enter`, `data-animate`, `data-nudge` and `data-tucked` attributes, so your CSS can rely on them.
+- **Custom properties:** every `--tipjar-*` name in [Theme it](#theme-it) and [Ask once](#ask-once-a-support-prompt).
 - **Icon drawings:** redrawing a built-in icon is a major version. Fixing a rendering bug in one, such as a stray pixel, is a patch, and both are noted in CHANGELOG.
 
 Not covered, and free to change in a minor or patch release with a CHANGELOG note:
