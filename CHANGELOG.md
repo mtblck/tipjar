@@ -4,6 +4,8 @@ All notable changes to tipjar. Changing a built-in icon's drawing is listed here
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-02
+
 ### Added
 
 - `supportPrompt()` asks for support once, after someone has spent a while on the site: a small card in a bottom corner, or a centred modal with `display: 'modal'`. It shows the same `links` as the menu, from a visitor's second page view, after `delay` seconds and some `scroll`, never while a form field has focus or the tab is hidden. Once closed it stays closed (`cooldownDays` to ask again later), remembered in `localStorage` and sent nowhere. Its styles are in a separate `tipjar/prompt.css`, and a site that doesn't call it ships none of it.
@@ -63,7 +65,8 @@ All notable changes to tipjar. Changing a built-in icon's drawing is listed here
 
 - First version: `tipjar()`, `mount()`, `icon()`, `style.css`, and five icons (heart, coffee, star, gift, sparkle) drawn flat, pixel and outline.
 
-[Unreleased]: https://github.com/mtblck/tipjar/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/mtblck/tipjar/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/mtblck/tipjar/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/mtblck/tipjar/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/mtblck/tipjar/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mtblck/tipjar/compare/v1.2.0...v2.0.0
