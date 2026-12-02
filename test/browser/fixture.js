@@ -1,8 +1,9 @@
 // Builds the page the browser tests ask for. The URL hash is JSON:
-//   { "buttons": [options, ...], "footer": true, "grid": true, "theme": true }
+//   { "buttons": [options, ...], "footer": true, "grid": true, "theme": true, "prompt": options, "show": true }
 // Each button is mounted with `mount()`; `footer` adds a tall page with a footer to tuck under;
-// `theme` links theme.css, which sets --tipjar-* the way a site would.
-import { ICON_NAMES, ICON_STYLES, mount } from '/dist/index.js';
+// `theme` links theme.css, which sets --tipjar-* the way a site would. `prompt` sets up
+// supportPrompt() with those options, and `show` shows it at once.
+import { ICON_NAMES, ICON_STYLES, mount, supportPrompt } from '/dist/index.js';
 
 const spec = JSON.parse(decodeURIComponent(location.hash.slice(1)) || '{}');
 const main = document.getElementById('main');
@@ -38,6 +39,12 @@ if (spec.footer) {
 
 for (const options of spec.buttons ?? []) {
   mount({ href: 'https://ko-fi.com/example', ...options });
+}
+
+if (spec.prompt) {
+  const prompt = supportPrompt(spec.prompt);
+  window.tipjarPrompt = prompt;
+  if (spec.show) prompt.show();
 }
 
 document.documentElement.dataset.ready = 'true';

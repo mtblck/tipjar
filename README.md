@@ -121,6 +121,35 @@ The list is the browser's own [popover](https://developer.mozilla.org/en-US/docs
 
 The list sits in the browser's top layer, outside the button, so set `--tipjar-*` properties on an ancestor such as `:root` or `.tipjar-menu`, not on `.tipjar`. `--tipjar-menu-radius` and `--tipjar-menu-gap` (the space between button and list) shape it.
 
+## Ask once: a support prompt
+
+`supportPrompt()` shows the same kind of links in a small card, once, after someone has spent a while with your site. It's off unless you call it, and it lives in its own export and stylesheet, so a site that doesn't use it ships none of it.
+
+```js
+import { githubStars, supportPrompt } from 'tipjar';
+import 'tipjar/style.css';
+import 'tipjar/prompt.css';
+
+supportPrompt({
+  title: 'Enjoying this?',
+  message: 'If it helps you, here are a few ways to support it.',
+  links: [
+    { href: 'https://github.com/you/project', label: 'Star on GitHub', icon: 'star', count: await githubStars('you/project') },
+    { href: 'https://ko-fi.com/you', label: 'Tip on Ko-fi', icon: 'coffee' },
+  ],
+});
+```
+
+It's built to be polite:
+
+- **Once.** Closing it (the close button, Escape, a click on a link, or a modal's backdrop) is remembered in `localStorage`, and it doesn't come back. `cooldownDays: 90` lets it ask again after 90 days. Where `localStorage` is blocked it never shows, since it couldn't remember being closed.
+- **After engagement, not a timer.** It waits for `delay` seconds on the page (30) and `scroll` of the page read (a quarter), and never shows on a visitor's first page view (`pageViews: 2`). It waits while a form field has focus, the tab is hidden or another modal dialog is open.
+- **A card by default.** A small card in a bottom corner (`position: 'bottom-left'` for the other one) that doesn't take focus from what someone is reading. `display: 'modal'` centres it in a dialog over a dimmed page instead, which takes focus, keeps Tab inside it and gives focus back when it closes.
+- **Accessible.** It's named by its title, has a labelled close button (`closeLabel` to translate it), closes on Escape, and doesn't slide in for people who ask for less motion.
+- **No tracking.** It keeps a page-view count and when it was closed under one `localStorage` key (`storageKey`, `tipjar-prompt` by default), and sends nothing anywhere.
+
+It returns `{ element, show, close, destroy }`: `show()` opens it now, whatever the conditions, for a preview or your own trigger. Theme it with the same `--tipjar-*` properties as the button, plus `--tipjar-prompt-bg`, `--tipjar-prompt-label`, `--tipjar-prompt-width`, `--tipjar-prompt-radius`, `--tipjar-prompt-title-size` and `--tipjar-backdrop`, set on `:root` or another ancestor, since the prompt sits in the browser's top layer.
+
 ## Tuck it away
 
 `hideWhenVisible` hides the button while any of the elements it names is on screen, usually a footer with its own support link. It takes an element, a selector (every match is watched) or a list of elements. A selector is looked up once, when the button mounts, so run it after the footer is on the page; if nothing matches, tipjar warns in the console and the button keeps showing.
@@ -225,10 +254,10 @@ In forced-colours mode (Windows High Contrast), where fills and shadows are remo
 
 From 1.0, tipjar follows [semver](https://semver.org): anything that could break a working button needs a major version. That covers:
 
-- **Exports:** `tipjar`, `mount`, `tuck`, `nudge`, `githubStars`, `icon`, `ICON_NAMES`, `ICON_STYLES`, and the exported types.
+- **Exports:** `tipjar`, `mount`, `tuck`, `nudge`, `githubStars`, `supportPrompt`, `icon`, `ICON_NAMES`, `ICON_STYLES`, and the exported types.
 - **Options:** their names, accepted values and defaults, including the fixed 600px `compact: 'auto'` breakpoint.
-- **Markup:** the `.tipjar`, `.tipjar-icon`, `.tipjar-label`, `.tipjar-count`, `.tipjar-sr`, `.tipjar-menu`, `.tipjar-list` and `.tipjar-item` classes, and the `data-position`, `data-compact`, `data-hover`, `data-enter`, `data-animate`, `data-nudge` and `data-tucked` attributes, so your CSS can rely on them.
-- **Custom properties:** every `--tipjar-*` name in [Theme it](#theme-it).
+- **Markup:** the `.tipjar`, `.tipjar-icon`, `.tipjar-label`, `.tipjar-count`, `.tipjar-sr`, `.tipjar-menu`, `.tipjar-list`, `.tipjar-item`, `.tipjar-prompt`, `.tipjar-prompt-title`, `.tipjar-prompt-message`, `.tipjar-prompt-links` and `.tipjar-prompt-close` classes, and the `data-position`, `data-display`, `data-compact`, `data-hover`, `data-enter`, `data-animate`, `data-nudge` and `data-tucked` attributes, so your CSS can rely on them.
+- **Custom properties:** every `--tipjar-*` name in [Theme it](#theme-it) and [Ask once](#ask-once-a-support-prompt).
 - **Icon drawings:** redrawing a built-in icon is a major version. Fixing a rendering bug in one, such as a stray pixel, is a patch, and both are noted in CHANGELOG.
 
 Not covered, and free to change in a minor or patch release with a CHANGELOG note:

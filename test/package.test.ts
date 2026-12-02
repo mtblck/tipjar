@@ -9,6 +9,7 @@ const GOOD = [
   'dist/index.js',
   'dist/tuck.js',
   'package.json',
+  'prompt.css',
   'style.css',
 ];
 

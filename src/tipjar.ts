@@ -112,7 +112,13 @@ function oneOf<T extends string>(name: string, value: T, allowed: readonly T[]):
   return value;
 }
 
-function iconMarkup(choice: TipjarOptions['icon'], style: IconStyle): string {
+/**
+ * Draws an icon option: a built-in icon (heart by default), none, or trusted SVG markup.
+ * @param choice - The `icon` option.
+ * @param style - How a built-in icon is drawn.
+ * @returns The icon's markup, or nothing.
+ */
+export function iconMarkup(choice: TipjarOptions['icon'], style: IconStyle): string {
   if (choice === false) return '';
   if (typeof choice === 'object' && choice !== null) {
     return `<span class="tipjar-icon" aria-hidden="true">${choice.svg}</span>`;
