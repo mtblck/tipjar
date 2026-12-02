@@ -10,6 +10,7 @@ describe('public API', () => {
       'icon',
       'mount',
       'nudge',
+      'supportPrompt',
       'tipjar',
       'tuck',
     ]);

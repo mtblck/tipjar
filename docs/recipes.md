@@ -217,6 +217,7 @@ tipjar works under `default-src 'self'` with no `unsafe-inline`:
 - Load your script from a file (`<script type="module" src>`), as above, not an inline `<script>`.
 - Theme with the `--tipjar-*` custom properties in your own stylesheet, and leave out `look`, which
   writes an inline `style` attribute that a strict CSP blocks.
+- `supportPrompt()` needs nothing more: link `tipjar/prompt.css` next to `tipjar/style.css`.
 - Calling `githubStars()` in the browser needs `connect-src https://api.github.com`. Fetching the
   count at build time, as above, needs nothing.
 

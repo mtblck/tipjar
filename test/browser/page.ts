@@ -8,6 +8,8 @@ export interface Fixture {
   footer?: boolean;
   grid?: boolean;
   theme?: boolean;
+  prompt?: Record<string, unknown>;
+  show?: boolean;
 }
 
 const ORIGIN = 'http://tipjar.test';
@@ -19,6 +21,7 @@ const FILES: Record<string, string> = {
   '/fixture.css': 'test/browser/fixture.css',
   '/theme.css': 'test/browser/theme.css',
   '/style.css': 'style.css',
+  '/prompt.css': 'prompt.css',
 };
 
 /**

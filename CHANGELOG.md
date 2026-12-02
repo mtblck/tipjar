@@ -4,6 +4,10 @@ All notable changes to tipjar. Changing a built-in icon's drawing is listed here
 
 ## [Unreleased]
 
+### Added
+
+- `supportPrompt()` asks for support once, after someone has spent a while on the site: a small card in a bottom corner, or a centred modal with `display: 'modal'`. It shows the same `links` as the menu, from a visitor's second page view, after `delay` seconds and some `scroll`, never while a form field has focus or the tab is hidden. Once closed it stays closed (`cooldownDays` to ask again later), remembered in `localStorage` and sent nowhere. Its styles are in a separate `tipjar/prompt.css`, and a site that doesn't call it ships none of it.
+
 ## [2.2.0] - 2026-11-16
 
 ### Added

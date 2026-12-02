@@ -30,6 +30,7 @@
       "default": "./dist/index.js"
     },
     "./style.css": "./style.css",
+    "./prompt.css": "./prompt.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.js",
@@ -37,6 +38,7 @@
   "files": [
     "dist",
     "style.css",
+    "prompt.css",
     "CHANGELOG.md"
   ],
   "engines": {
@@ -45,7 +47,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "docs": "npm run build && npm --prefix tools/api-docs ci --ignore-scripts && npm --prefix tools/api-docs run build",
-    "check:package": "npm run build && node scripts/check-package.mjs && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css",
+    "check:package": "npm run build && node scripts/check-package.mjs && publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./style.css ./prompt.css",
     "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "format": "biome format --write .",

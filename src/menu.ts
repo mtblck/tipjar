@@ -55,7 +55,16 @@ export function menuId(): string {
   return `tipjar-menu-${made}`;
 }
 
-function item(link: TipjarLink, parts: MenuParts): string {
+/** What a link in a list needs from its button or prompt. */
+export type LinkParts = Pick<MenuParts, 'target' | 'hint' | 'drawIcon' | 'iconStyle'>;
+
+/**
+ * One link of a list of ways to support, as a list item.
+ * @param link - The link.
+ * @param parts - Its target, new-tab hint and icon drawing.
+ * @returns An `<li>` holding a `.tipjar-item` link.
+ */
+export function linkItem(link: TipjarLink, parts: LinkParts): string {
   if (!link || typeof link.label !== 'string' || !link.label) throw new TypeError('tipjar: every link needs a label');
   const href = safeHref(link.href);
   const extra = [link.description, parts.hint].filter(Boolean).join(' ');
@@ -80,6 +89,6 @@ export function menuMarkup(links: readonly TipjarLink[], parts: MenuParts): stri
   return (
     `<div class="tipjar-menu"><button type="button" popovertarget="${id}"${parts.attrs}>` +
     `${parts.inner}</button><ul class="tipjar-list" id="${id}" popover data-position="${escapeHtml(parts.position)}"` +
-    `${parts.listAttrs}>${links.map((link) => item(link, parts)).join('')}</ul></div>`
+    `${parts.listAttrs}>${links.map((link) => linkItem(link, parts)).join('')}</ul></div>`
   );
 }

@@ -1,0 +1,149 @@
+/* tipjar's support prompt, from supportPrompt(). Load it after style.css, which draws the links.
+   Theme it with the same --tipjar-* custom properties, plus the --tipjar-prompt-* ones here. */
+.tipjar-prompt {
+  --_bg: var(--tipjar-prompt-bg, var(--tipjar-bg, #1f1d2b));
+  --_label: var(--tipjar-prompt-label, var(--tipjar-label, #ffffff));
+  --_ring: var(--tipjar-ring, #ffffff);
+  --_edge: max(var(--tipjar-offset, 16px), env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  box-sizing: border-box;
+  width: min(var(--tipjar-prompt-width, 320px), calc(100vw - 2 * var(--tipjar-offset, 16px)));
+  max-height: calc(100dvh - 2 * var(--tipjar-offset, 16px));
+  overflow: auto;
+  margin: 0;
+  padding: 18px 18px 12px;
+  font-family: var(--tipjar-font, inherit);
+  font-size: var(--tipjar-font-size, 0.875rem);
+  line-height: 1.45;
+  letter-spacing: var(--tipjar-tracking, 0.01em);
+  color: var(--_label);
+  background: var(--_bg);
+  border: var(--tipjar-border, 0);
+  border-radius: var(--tipjar-prompt-radius, 20px);
+  box-shadow: var(--tipjar-shadow, 0 0 0 2px var(--_ring), 0 16px 40px -12px rgb(0 0 0 / 0.5));
+  transition:
+    opacity 0.2s,
+    translate 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+@media (prefers-color-scheme: dark) {
+  .tipjar-prompt {
+    --_bg: var(--tipjar-prompt-bg, var(--tipjar-bg, #f4f1ea));
+    --_label: var(--tipjar-prompt-label, var(--tipjar-label, #1f1d2b));
+    --_ring: var(--tipjar-ring, #15141c);
+  }
+}
+/* A card sits in a bottom corner, clear of the button's corner offset. */
+.tipjar-prompt[data-display="card"] {
+  inset: auto;
+  bottom: var(--_edge);
+}
+.tipjar-prompt[data-position="bottom-right"] {
+  right: max(var(--tipjar-offset, 16px), env(safe-area-inset-right, 0px));
+}
+.tipjar-prompt[data-position="bottom-left"] {
+  left: max(var(--tipjar-offset, 16px), env(safe-area-inset-left, 0px));
+}
+/* A modal sits in the middle, over a dimmed page. */
+.tipjar-prompt[data-display="modal"] {
+  inset: 0;
+  margin: auto;
+  width: min(var(--tipjar-prompt-width, 360px), calc(100vw - 2 * var(--tipjar-offset, 16px)));
+  height: fit-content;
+}
+.tipjar-prompt[data-display="modal"]::backdrop {
+  background: var(--tipjar-backdrop, rgb(15 14 20 / 0.45));
+  transition:
+    opacity 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+/* It rises and fades in, and back out as it closes. */
+.tipjar-prompt[data-display="card"]:not(:popover-open),
+.tipjar-prompt[data-display="modal"]:not([open]) {
+  opacity: 0;
+  translate: 0 8px;
+}
+.tipjar-prompt[data-display="modal"]:not([open])::backdrop {
+  opacity: 0;
+}
+@starting-style {
+  .tipjar-prompt[data-display="card"]:popover-open,
+  .tipjar-prompt[data-display="modal"][open] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .tipjar-prompt[data-display="modal"][open]::backdrop {
+    opacity: 0;
+  }
+}
+.tipjar-prompt-title {
+  margin: 0 36px 4px 0;
+  font-size: var(--tipjar-prompt-title-size, 1.0625rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tipjar-prompt-message {
+  margin: 0 0 10px;
+}
+.tipjar-prompt-links {
+  display: grid;
+  gap: 2px;
+  margin: 0 -8px;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--tipjar-weight, 600);
+}
+.tipjar-prompt .tipjar-item {
+  white-space: normal;
+}
+.tipjar-prompt-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tipjar-prompt-close:hover,
+.tipjar-prompt-close:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.tipjar-prompt-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+/* biome-ignore-start lint/complexity/noImportantStyles: reduced motion has to win over every effect */
+@media (prefers-reduced-motion: reduce) {
+  .tipjar-prompt,
+  .tipjar-prompt::backdrop {
+    transition-duration: 0s !important;
+    translate: none !important;
+  }
+}
+/* biome-ignore-end lint/complexity/noImportantStyles: reduced motion has to win over every effect */
+@media (forced-colors: active) {
+  .tipjar-prompt {
+    border: 2px solid CanvasText;
+  }
+  .tipjar-prompt-close {
+    border: 1px solid ButtonText;
+    color: ButtonText;
+  }
+  .tipjar-prompt-close:focus-visible {
+    outline-color: Highlight;
+  }
+}
+@media print {
+  .tipjar-prompt {
+    display: none;
+  }
+}
