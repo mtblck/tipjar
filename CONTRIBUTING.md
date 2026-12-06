@@ -51,3 +51,8 @@ release. Only a release PR changes `version` in package.json.
 ## Security
 
 Please report security problems privately; see [SECURITY.md](SECURITY.md).
+
+## Code of conduct
+
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Report a problem to
+[hello@mattblack.space](mailto:hello@mattblack.space).

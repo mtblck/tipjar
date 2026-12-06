@@ -281,7 +281,7 @@ Not covered, and free to change in a minor or patch release with a CHANGELOG not
 
 ## Contributing
 
-Issues and pull requests are welcome; for anything bigger than a fix, open an issue first. [CONTRIBUTING.md](CONTRIBUTING.md) has the house rules and how releases work, and [SECURITY.md](SECURITY.md) says how to report a security problem privately.
+Issues and pull requests are welcome; for anything bigger than a fix, open an issue first. [CONTRIBUTING.md](CONTRIBUTING.md) has the house rules and how releases work, and [SECURITY.md](SECURITY.md) says how to report a security problem privately. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ```sh
 git clone https://github.com/mtblck/tipjar
