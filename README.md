@@ -5,7 +5,15 @@
   </picture>
 </h1>
 
-A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any link, or a "Star on GitHub" button with a live count. It sits in a corner of the page, folds to just its icon on a phone, and can tuck itself away when your footer, with its own support link, scrolls into view.
+A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any link, or a "Star on GitHub" button with a live count.
+
+[![npm version](https://img.shields.io/npm/v/tipjar)](https://www.npmjs.com/package/tipjar)
+[![CI status](https://github.com/mtblck/tipjar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mtblck/tipjar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/tipjar)](LICENSE)
+
+[Live demo](https://mattblack.space/tools/tipjar/) · [API reference](https://mattblack.space/tools/tipjar/docs/) · [Recipes](docs/recipes.md) · [Changelog](CHANGELOG.md)
+
+It sits in a corner of the page, folds to just its icon on a phone, and can tuck itself away when your footer, with its own support link, scrolls into view.
 
 - **Zero dependencies, about 13 kB gzipped** with the stylesheet. A function that returns an HTML string, one CSS file, and an optional `mount()` for the browser.
 - **Works under a strict CSP.** No inline scripts, and no inline styles unless you ask for them. Theme it with CSS custom properties.
@@ -14,9 +22,13 @@ A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any l
 
 ![Three tipjar buttons on a light page: "Support" with a heart, "Buy me a coffee" with a pixel cup, and a compact star](docs/images/theme-light.png)
 
+## Install
+
 ```sh
 npm i tipjar
 ```
+
+ESM only, with TypeScript types. The button is a plain link and styles, so it works in any browser; the [menu](#a-menu-of-ways-to-support) and the [support prompt](#ask-once-a-support-prompt) use the browser's popover, in every major browser since 2024 (Chrome and Edge 114, Firefox 125, Safari 17).
 
 ## Use it
 
@@ -89,7 +101,7 @@ mount({
 
 A button can't star the repo for the visitor: GitHub needs them signed in, so the link takes them to the repo and they click Star there. The icon is tipjar's own star, not GitHub's logo.
 
-`githubStars(repo, options)` takes `"owner/name"` or the repo's URL. If GitHub can't answer (no network, a rate limit, a missing repo) it resolves to `undefined` and the button simply shows no count, so it never breaks the page.
+`githubStars(repo, options)` takes `"owner/name"` or the repo's URL. If GitHub can't answer (no network, a rate limit, a missing repo) it resolves to `undefined` and the button shows no count, so it never breaks the page.
 
 A new repo can wait for its first stars before showing a count: with `min`, `githubStars()` resolves to `undefined` below that many stars, so the button shows no count until then.
 
@@ -267,9 +279,16 @@ Not covered, and free to change in a minor or patch release with a CHANGELOG not
 - The wording of error and warning messages.
 - New options, icons, exports and custom properties, which come in minor versions.
 
-## Releasing
+## Contributing
 
-`npm run release -- 0.2.0` moves the CHANGELOG's [Unreleased] entries under a dated 0.2.0 heading and sets the version. Open that as a PR; merging it makes `.github/workflows/release.yml` publish to npm with provenance, tag `v0.2.0` and create the GitHub release. Pushing a `v*` tag by hand does the same. Publishing uses npm trusted publishing, so no token is stored.
+Issues and pull requests are welcome; for anything bigger than a fix, open an issue first. [CONTRIBUTING.md](CONTRIBUTING.md) has the house rules and how releases work, and [SECURITY.md](SECURITY.md) says how to report a security problem privately.
+
+```sh
+git clone https://github.com/mtblck/tipjar
+cd tipjar
+npm ci
+npm test
+```
 
 ## Licence
 
