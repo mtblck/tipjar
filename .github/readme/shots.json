@@ -1,0 +1,138 @@
+{
+  "url": "http://localhost:4173/.github/readme/pages/",
+  "viewport": {
+    "width": 800,
+    "height": 500
+  },
+  "scale": 2,
+  "theme": "light",
+  "shots": [
+    {
+      "name": "tuck",
+      "alt": "Scrolling down a blog post: the Support button in the corner slides away when the footer with its own Ko-fi link comes into view, and comes back on the way up",
+      "start": "tuck.html",
+      "steps": [
+        {
+          "hover": "main",
+          "wait": 300
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "scroll": 60,
+          "wait": 30
+        },
+        {
+          "wait": 1600
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        },
+        {
+          "scroll": -60,
+          "wait": 30
+        }
+      ],
+      "hold": 1000
+    }
+  ]
+}

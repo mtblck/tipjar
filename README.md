@@ -164,6 +164,8 @@ It returns `{ element, show, close, destroy }`: `show()` opens it now, whatever 
 
 ## Tuck it away
 
+<img src=".github/readme/tuck.gif" alt="Scrolling down a blog post: the Support button in the corner slides away when the footer with its own Ko-fi link comes into view, and comes back on the way up" width="800">
+
 `hideWhenVisible` hides the button while any of the elements it names is on screen, usually a footer with its own support link. It takes an element, a selector (every match is watched) or a list of elements. A selector is looked up once, when the button mounts, so run it after the footer is on the page; if nothing matches, tipjar warns in the console and the button keeps showing.
 
 For a button that's already on the page, such as `tipjar()` markup rendered on the server or by a static site generator, use `tuck()`:
