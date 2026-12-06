@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>tipjar: ask once</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../../prompt.css">
+</head>
+<body>
+<div class="page">
+  <header><div class="logo"></div><div class="bar"></div></header>
+  <main>
+    <div class="bar title"></div>
+    <div class="bar"></div><div class="bar" style="width:92%"></div><div class="bar" style="width:84%"></div>
+    <div class="img"></div>
+    <div class="bar"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:95%"></div><div class="bar" style="width:60%"></div>
+    <div class="bar" style="margin-top:28px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:76%"></div>
+    <div class="img"></div>
+    <div class="bar" style="margin-top:28px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:76%"></div>
+  </main>
+  <footer>
+    <p>Enjoying these notes?</p>
+    <a href="https://ko-fi.com/you">Support them on Ko-fi</a>
+  </footer>
+</div>
+  <script type="module">
+    import { supportPrompt } from '../../../dist/index.js';
+    supportPrompt({
+      title: 'Enjoying this?',
+      message: 'If it helps you, here are a few ways to support it.',
+      delay: 1.6,
+      pageViews: 1,
+      links: [
+        { href: 'https://github.com/you/project', label: 'Star on GitHub', icon: 'star', count: 1204 },
+        { href: 'https://ko-fi.com/you', label: 'Tip on Ko-fi', icon: 'coffee' },
+      ],
+    });
+  </script>
+</body>
+</html>

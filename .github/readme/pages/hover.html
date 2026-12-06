@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>tipjar: hover effects</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <div class="row" id="row"></div>
+  <script type="module">
+    import { tipjar } from '../../../dist/index.js';
+    const looks = [
+      { hover: 'lift', icon: 'heart' },
+      { hover: 'pop', icon: 'coffee' },
+      { hover: 'wiggle', icon: 'gift' },
+      { hover: 'shine', icon: 'star' },
+      { hover: 'fill', icon: 'coin' },
+      { compact: 'hover', icon: 'jar', label: 'Support' },
+    ];
+    document.getElementById('row').innerHTML = looks
+      .map((o, i) => `<div class="cell" id="b${i}">${tipjar({ href: '#', position: 'inline', label: o.label ?? o.hover, ...o })}<code>${o.compact ? "compact: 'hover'" : `hover: '${o.hover}'`}</code></div>`)
+      .join('');
+  </script>
+</body>
+</html>

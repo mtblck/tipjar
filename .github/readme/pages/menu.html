@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>tipjar: a menu of ways to support</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+<div class="page">
+  <header><div class="logo"></div><div class="bar"></div></header>
+  <main>
+    <div class="bar title"></div>
+    <div class="bar"></div><div class="bar" style="width:92%"></div><div class="bar" style="width:84%"></div>
+    <div class="img"></div>
+    <div class="bar"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:95%"></div><div class="bar" style="width:60%"></div>
+    <div class="bar" style="margin-top:28px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:76%"></div>
+    <div class="img"></div>
+    <div class="bar" style="margin-top:28px"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:76%"></div>
+  </main>
+  <footer>
+    <p>Enjoying these notes?</p>
+    <a href="https://ko-fi.com/you">Support them on Ko-fi</a>
+  </footer>
+</div>
+  <script type="module">
+    import { mount } from '../../../dist/index.js';
+    mount({
+      label: 'Support',
+      icon: 'jar',
+      links: [
+        { href: 'https://ko-fi.com/you', label: 'Buy me a coffee', icon: 'coffee' },
+        { href: 'https://github.com/sponsors/you', label: 'GitHub Sponsors', icon: 'heart' },
+        { href: 'https://github.com/you/project', label: 'Star on GitHub', icon: 'star', count: 1204 },
+      ],
+    });
+  </script>
+</body>
+</html>

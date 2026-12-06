@@ -133,6 +133,138 @@
         }
       ],
       "hold": 1000
+    },
+    {
+      "name": "menu",
+      "alt": "A click on the Support button opens a menu above it with Buy me a coffee, GitHub Sponsors and Star on GitHub with a count of 1,204; each icon moves as the pointer passes, then Escape closes it",
+      "start": "menu.html",
+      "crop": {
+        "x": 420,
+        "y": 170,
+        "width": 380,
+        "height": 330
+      },
+      "pad": 0,
+      "steps": [
+        {
+          "click": ".tipjar",
+          "wait": 700
+        },
+        {
+          "hover": ".tipjar-item >> nth=0",
+          "wait": 700
+        },
+        {
+          "hover": ".tipjar-item >> nth=1",
+          "wait": 700
+        },
+        {
+          "hover": ".tipjar-item >> nth=2",
+          "wait": 900
+        },
+        {
+          "press": "Escape",
+          "wait": 500
+        }
+      ],
+      "hold": 900
+    },
+    {
+      "name": "prompt",
+      "alt": "While someone reads a page, a small card slides into the corner asking for support, with Star on GitHub and Tip on Ko-fi; they close it and it stays closed",
+      "start": "prompt.html",
+      "steps": [
+        {
+          "hover": "main",
+          "wait": 200
+        },
+        {
+          "scroll": 50,
+          "wait": 40
+        },
+        {
+          "scroll": 50,
+          "wait": 40
+        },
+        {
+          "scroll": 50,
+          "wait": 40
+        },
+        {
+          "scroll": 50,
+          "wait": 40
+        },
+        {
+          "scroll": 50,
+          "wait": 40
+        },
+        {
+          "wait": 2400
+        },
+        {
+          "click": ".tipjar-prompt-close",
+          "wait": 900
+        },
+        {
+          "scroll": -50,
+          "wait": 40
+        },
+        {
+          "scroll": -50,
+          "wait": 40
+        },
+        {
+          "scroll": -50,
+          "wait": 40
+        },
+        {
+          "scroll": -50,
+          "wait": 40
+        },
+        {
+          "scroll": -50,
+          "wait": 40
+        }
+      ],
+      "hold": 800
+    },
+    {
+      "name": "hover",
+      "alt": "A pointer moves along six buttons, each showing a hover setting: lift rises, pop springs bigger, wiggle tilts, shine sweeps a highlight across, fill wipes in a second colour, and a compact circle opens into the full Support button",
+      "start": "hover.html",
+      "crop": "#row",
+      "pad": 0,
+      "steps": [
+        {
+          "hover": "#b0 .tipjar",
+          "wait": 780
+        },
+        {
+          "hover": "#b1 .tipjar",
+          "wait": 780
+        },
+        {
+          "hover": "#b2 .tipjar",
+          "wait": 780
+        },
+        {
+          "hover": "#b3 .tipjar",
+          "wait": 780
+        },
+        {
+          "hover": "#b4 .tipjar",
+          "wait": 780
+        },
+        {
+          "hover": "#b5 .tipjar",
+          "wait": 780
+        },
+        {
+          "hover": "#row",
+          "wait": 500
+        }
+      ],
+      "hold": 400
     }
   ]
 }

@@ -127,7 +127,7 @@ mount({
 });
 ```
 
-![An open menu above a Support button: Buy me a coffee, GitHub Sponsors, and Star on GitHub with a count of 1,204](docs/images/menu-light.png)
+<img src=".github/readme/menu.gif" alt="A click on the Support button opens a menu above it with Buy me a coffee, GitHub Sponsors and Star on GitHub with a count of 1,204; each icon moves as the pointer passes, then Escape closes it" width="400">
 
 The list is the browser's own [popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API), so there is no script in it: it works under a strict CSP and in markup rendered on the server, and the browser handles Escape, a click outside, focus and telling screen readers it's open. Each link takes the button's `iconStyle` and `newTab`, and plays its icon on hover. A list under an `inline` button opens below it, or above when there's no room, in browsers with CSS anchor positioning; others open it in the middle of the screen.
 
@@ -151,6 +151,8 @@ supportPrompt({
   ],
 });
 ```
+
+<img src=".github/readme/prompt.gif" alt="While someone reads a page, a small card slides into the corner asking for support, with Star on GitHub and Tip on Ko-fi; they close it and it stays closed" width="800">
 
 It's built to be polite:
 
@@ -232,6 +234,8 @@ Set any of these on `.tipjar` or an ancestor, such as `:root`:
 There are also `--tipjar-gap`, `--tipjar-pad`, `--tipjar-tracking`, `--tipjar-border`, `--tipjar-shadow` and `--tipjar-focus`. `--tipjar-count-bg` and `--tipjar-count-label` colour the count (by default a tint of the label colour, and the label colour). For the motion options: `--tipjar-accent` (the colour of an icon's moving parts, such as steam or a coin; by default the icon's), `--tipjar-shine` (the `shine` highlight), `--tipjar-fill` (the `fill` colour, by default the fill mixed with a little of the label) and `--tipjar-enter-delay`.
 
 ### Motion
+
+<img src=".github/readme/hover.gif" alt="A pointer moves along six buttons, each showing a hover setting: lift rises, pop springs bigger, wiggle tilts, shine sweeps a highlight across, fill wipes in a second colour, and a compact circle opens into the full Support button" width="680">
 
 Hover effects only run on devices that can hover, so nothing sticks after a tap; a tap gets a small squish instead. Everything is CSS, so it works under a strict CSP. For people who turn on reduced motion there is no lift, pop, wiggle, sweep, squish or entrance, and a `compact: 'hover'` button opens at once instead of sliding.
 
