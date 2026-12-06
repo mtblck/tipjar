@@ -1,4 +1,4 @@
-name: Bug
+name: Bug report
 description: Something about the button or its markup is wrong.
 labels: ['type:bug']
 body:

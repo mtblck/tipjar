@@ -23,7 +23,16 @@ tipjar turns options into an HTML string. What it checks, and what it trusts you
 - **Custom icon SVG is trusted.** `icon: { svg }` is inserted as is. Pass only markup you wrote or
   sanitised yourself, never user input.
 
-tipjar has no runtime dependencies, makes no network requests, and sets no cookies or storage.
+tipjar has no runtime dependencies and sets no cookies. The button itself makes no network
+requests and stores nothing. Three opt-in parts do, and only in the visitor's own browser:
+
+- **`githubStars()`** fetches the repo from `api.github.com` and keeps the count in
+  `sessionStorage` for an hour (`cacheFor`). Its `token` is for a build server only; never pass
+  one in the browser.
+- **`nudgeAfter` and `nudge()`** note in `sessionStorage` that the nudge has played in this tab.
+- **`supportPrompt()`** keeps a page-view count and when it was closed under one `localStorage`
+  key, and sends nothing anywhere.
+
 The link is an ordinary `<a>`, so the browser's own referrer policy applies when it's followed.
 
 A bug where checked input gets past these checks is a security problem. Passing untrusted markup as

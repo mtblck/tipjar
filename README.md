@@ -5,7 +5,15 @@
   </picture>
 </h1>
 
-A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any link, or a "Star on GitHub" button with a live count. It sits in a corner of the page, folds to just its icon on a phone, and can tuck itself away when your footer, with its own support link, scrolls into view.
+A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any link, or a "Star on GitHub" button with a live count.
+
+[![npm version](https://img.shields.io/npm/v/tipjar)](https://www.npmjs.com/package/tipjar)
+[![CI status](https://github.com/mtblck/tipjar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mtblck/tipjar/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/npm/l/tipjar)](LICENSE)
+
+[Live demo](https://mattblack.space/tools/tipjar/) · [API reference](https://mattblack.space/tools/tipjar/docs/) · [Recipes](docs/recipes.md) · [Changelog](CHANGELOG.md)
+
+It sits in a corner of the page, folds to just its icon on a phone, and can tuck itself away when your footer, with its own support link, scrolls into view.
 
 - **Zero dependencies, about 13 kB gzipped** with the stylesheet. A function that returns an HTML string, one CSS file, and an optional `mount()` for the browser.
 - **Works under a strict CSP.** No inline scripts, and no inline styles unless you ask for them. Theme it with CSS custom properties.
@@ -14,9 +22,13 @@ A small floating tip button for Ko-fi, Buy Me a Coffee, GitHub Sponsors or any l
 
 ![Three tipjar buttons on a light page: "Support" with a heart, "Buy me a coffee" with a pixel cup, and a compact star](docs/images/theme-light.png)
 
+## Install
+
 ```sh
 npm i tipjar
 ```
+
+ESM only, with TypeScript types. The button is a plain link and styles, so it works in any browser; the [menu](#a-menu-of-ways-to-support) and the [support prompt](#ask-once-a-support-prompt) use the browser's popover, in every major browser since 2024 (Chrome and Edge 114, Firefox 125, Safari 17).
 
 ## Use it
 
@@ -89,7 +101,7 @@ mount({
 
 A button can't star the repo for the visitor: GitHub needs them signed in, so the link takes them to the repo and they click Star there. The icon is tipjar's own star, not GitHub's logo.
 
-`githubStars(repo, options)` takes `"owner/name"` or the repo's URL. If GitHub can't answer (no network, a rate limit, a missing repo) it resolves to `undefined` and the button simply shows no count, so it never breaks the page.
+`githubStars(repo, options)` takes `"owner/name"` or the repo's URL. If GitHub can't answer (no network, a rate limit, a missing repo) it resolves to `undefined` and the button shows no count, so it never breaks the page.
 
 A new repo can wait for its first stars before showing a count: with `min`, `githubStars()` resolves to `undefined` below that many stars, so the button shows no count until then.
 
@@ -115,7 +127,7 @@ mount({
 });
 ```
 
-![An open menu above a Support button: Buy me a coffee, GitHub Sponsors, and Star on GitHub with a count of 1,204](docs/images/menu-light.png)
+<img src=".github/readme/menu.gif" alt="A click on the Support button opens a menu above it with Buy me a coffee, GitHub Sponsors and Star on GitHub with a count of 1,204; each icon moves as the pointer passes, then Escape closes it" width="400">
 
 The list is the browser's own [popover](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API), so there is no script in it: it works under a strict CSP and in markup rendered on the server, and the browser handles Escape, a click outside, focus and telling screen readers it's open. Each link takes the button's `iconStyle` and `newTab`, and plays its icon on hover. A list under an `inline` button opens below it, or above when there's no room, in browsers with CSS anchor positioning; others open it in the middle of the screen.
 
@@ -140,6 +152,8 @@ supportPrompt({
 });
 ```
 
+<img src=".github/readme/prompt.gif" alt="While someone reads a page, a small card slides into the corner asking for support, with Star on GitHub and Tip on Ko-fi; they close it and it stays closed" width="800">
+
 It's built to be polite:
 
 - **Once.** Closing it (the close button, Escape, a click on a link, or a modal's backdrop) is remembered in `localStorage`, and it doesn't come back. `cooldownDays: 90` lets it ask again after 90 days. Where `localStorage` is blocked it never shows, since it couldn't remember being closed.
@@ -151,6 +165,8 @@ It's built to be polite:
 It returns `{ element, show, close, destroy }`: `show()` opens it now, whatever the conditions, for a preview or your own trigger. Theme it with the same `--tipjar-*` properties as the button, plus `--tipjar-prompt-bg`, `--tipjar-prompt-label`, `--tipjar-prompt-width`, `--tipjar-prompt-radius`, `--tipjar-prompt-title-size` and `--tipjar-backdrop`, set on `:root` or another ancestor, since the prompt sits in the browser's top layer.
 
 ## Tuck it away
+
+<img src=".github/readme/tuck.gif" alt="Scrolling down a blog post: the Support button in the corner slides away when the footer with its own Ko-fi link comes into view, and comes back on the way up" width="800">
 
 `hideWhenVisible` hides the button while any of the elements it names is on screen, usually a footer with its own support link. It takes an element, a selector (every match is watched) or a list of elements. A selector is looked up once, when the button mounts, so run it after the footer is on the page; if nothing matches, tipjar warns in the console and the button keeps showing.
 
@@ -219,6 +235,8 @@ There are also `--tipjar-gap`, `--tipjar-pad`, `--tipjar-tracking`, `--tipjar-bo
 
 ### Motion
 
+<img src=".github/readme/hover.gif" alt="A pointer moves along six buttons, each showing a hover setting: lift rises, pop springs bigger, wiggle tilts, shine sweeps a highlight across, fill wipes in a second colour, and a compact circle opens into the full Support button" width="680">
+
 Hover effects only run on devices that can hover, so nothing sticks after a tap; a tap gets a small squish instead. Everything is CSS, so it works under a strict CSP. For people who turn on reduced motion there is no lift, pop, wiggle, sweep, squish or entrance, and a `compact: 'hover'` button opens at once instead of sliding.
 
 ### Dark mode
@@ -267,9 +285,16 @@ Not covered, and free to change in a minor or patch release with a CHANGELOG not
 - The wording of error and warning messages.
 - New options, icons, exports and custom properties, which come in minor versions.
 
-## Releasing
+## Contributing
 
-`npm run release -- 0.2.0` moves the CHANGELOG's [Unreleased] entries under a dated 0.2.0 heading and sets the version. Open that as a PR; merging it makes `.github/workflows/release.yml` publish to npm with provenance, tag `v0.2.0` and create the GitHub release. Pushing a `v*` tag by hand does the same. Publishing uses npm trusted publishing, so no token is stored.
+Issues and pull requests are welcome; for anything bigger than a fix, open an issue first. [CONTRIBUTING.md](CONTRIBUTING.md) has the house rules and how releases work, and [SECURITY.md](SECURITY.md) says how to report a security problem privately. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+```sh
+git clone https://github.com/mtblck/tipjar
+cd tipjar
+npm ci
+npm test
+```
 
 ## Licence
 
